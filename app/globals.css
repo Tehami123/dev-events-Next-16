@@ -111,6 +111,15 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Ensure the dark background and foreground persist across route changes.
+     Some page-level classes can briefly override body background during navigation;
+     setting the root elements with !important prevents a flash to white. */
+  html, body, #__next {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    min-height: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
